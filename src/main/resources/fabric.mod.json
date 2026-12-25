@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "id": "citreborn",
   "version": "${version}",
-  "name": "Cit Reborn",
-  "description": "Mod for return support CIT Optifine Resource pack's. Based on CIT Resewn",
+  "name": "PereiraCIT",
+  "description": "Modified and improved fork of a CIT (Custom Item Textures) project.",
   "authors": [
-    "ponuing"
+    "pereirajvdev"
   ],
   "contact": {
-    "homepage": "https://modrinth.com/mod/cit-reborn-mod",
-    "sources": "https://github.com/ponuing/CIT-Reborn",
-    "issues": "https://github.com/ponuing/CIT-Reborn/issues"
+    "homepage": "https://github.com/pereirajvdev/PereiraCIT",
+    "sources": "https://github.com/pereirajvdev/PereiraCIT",
+    "issues": "https://github.com/pereirajvdev/PereiraCIT/issues"
   },
   "license": "MIT",
   "icon": "assets/citreborn/logo.png",

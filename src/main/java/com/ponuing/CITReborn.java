@@ -8,10 +8,10 @@ import com.ponuing.config.CITRebornConfig;
 import com.ponuing.cit.CITRegistry;
 
 /**
- * Main initializer for CIT Reborn. Contains various internal utilities(just logging for now).
+ * Main initializer for PereiraCIT. Contains various internal utilities(just logging for now).
  */
 public class CITReborn implements ClientModInitializer {
-    public static final Logger LOG = LogManager.getLogger("CITReborn");
+    public static final Logger LOG = LogManager.getLogger("PereiraCIT");
     public static final CITReborn INSTANCE = new CITReborn();
 
     @Override
@@ -23,32 +23,32 @@ public class CITReborn implements ClientModInitializer {
     }
 
     /**
-     * Logs an info line in CIT Reborn's name.
+     * Logs an info line in PereiraCIT's name.
      * @param message log message
      */
     public static void info(String message) {
-        LOG.info("[CITReborn] " + message);
+        LOG.info("[PereiraCIT] " + message);
     }
 
     /**
-     * Logs a warning line in CIT Reborn's name if enabled in config.
+     * Logs a warning line in PereiraCIT's name if enabled in config.
      * @see CITRebornConfig#mute_warns
      * @param message warn message
      */
     public static void logWarnLoading(String message) {
         if (CITRebornConfig.INSTANCE.mute_warns)
             return;
-        LOG.error("[CITReborn] " + message);
+        LOG.error("[PereiraCIT] " + message);
     }
 
     /**
-     * Logs an error line in CIT Reborn's name if enabled in config.
+     * Logs an error line in PereiraCIT's name if enabled in config.
      * @see CITRebornConfig#mute_errors
      * @param message error message
      */
     public static void logErrorLoading(String message) {
         if (CITRebornConfig.INSTANCE.mute_errors)
             return;
-        LOG.error("{CITReborn} " + message);
+        LOG.error("{PereiraCIT} " + message);
     }
 }

@@ -1,10 +1,10 @@
-# CIT Reborn
+# PereiraCIT
 
-[![Modrinth Downloads](https://img.shields.io/modrinth/dt/3xbZC1Fh?logo=Modrinth&label=Modrinth)](https://modrinth.com/mod/cit-reborn-mod) [![CurseForge Downloads](https://img.shields.io/curseforge/dt/1485026?logo=CurseForge&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/cit-reborn)
+PereiraCIT is a modified and improved fork of [CIT Reborn](https://github.com/ponuing/CIT-Reborn), a client-side Fabric mod that adds support for OptiFine's Custom Item Textures (CIT) format.
 
-CIT Reborn is a client-side mod that adds support for OptiFine's Custom Item Textures (CIT) format to the Minecraft fabric version.
+This fork is maintained by [pereirajvdev](https://github.com/pereirajvdev). The original project and its developers retain credit for their historical work; PereiraCIT identifies the subsequent fork and modifications. It also builds on work from [CIT Resewn](https://github.com/SHsuperCM/CITResewn).
 
-This mod allows you to dynamically change the appearance of items, armor, elytra, and enchantment visual effects. Textures and models can be customized based on specific conditions, such as renaming an item at an anvil, durability level, stack size, the presence of certain enchantments, hidden NBT tags, and new data components. CIT Reborn provides a fabric alternative to OptiFine for working with custom textures.
+Repository: https://github.com/pereirajvdev/PereiraCIT
 
 ## Supported properties
 
@@ -20,4 +20,8 @@ This mod allows you to dynamically change the appearance of items, armor, elytra
 - `potion`, `unbreakable`
 - `nbt.*`, `components.*` (alias: `component.*`)
 
-### I would also like to thank [SHsuperCM](https://github.com/SHsuperCM/) for his many years of development and support of the [CIT Resewn mod](https://modrinth.com/mod/cit-resewn). The mod was based on [CIT Resewn source code](https://github.com/SHsuperCM/CITResewn).
+## License and credits
+
+PereiraCIT is derived from CIT Reborn. The original [LICENSE](LICENSE) is preserved, along with the original project's source and historical attribution. The fork's current maintainer is pereirajvdev; this does not replace the original authorship of inherited code.
+
+Thanks to [SHsuperCM](https://github.com/SHsuperCM/) for the development of [CIT Resewn](https://modrinth.com/mod/cit-resewn), whose source code CIT Reborn was based on.

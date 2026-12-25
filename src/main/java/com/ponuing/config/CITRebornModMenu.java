@@ -16,6 +16,6 @@ public class CITRebornModMenu implements ModMenuApi {
         if (FabricLoader.getInstance().isModLoaded("cloth-config2"))
             return CITRebornConfigScreenFactory::create;
 
-        return parent -> new NoticeScreen(() -> MinecraftClient.getInstance().setScreen(parent), Text.of("CIT Reborn"), Text.of("CIT Reborn requires Cloth Config to be able to show the config."));
+        return parent -> new NoticeScreen(() -> MinecraftClient.getInstance().setScreen(parent), Text.of("PereiraCIT"), Text.of("PereiraCIT requires Cloth Config to be able to show the config."));
     }
 }

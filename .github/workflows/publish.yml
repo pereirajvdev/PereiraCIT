@@ -1,5 +1,5 @@
 name: Publish
-run-name: Publish CIT Reborn
+run-name: Publish PereiraCIT
 
 on:
   workflow_dispatch:

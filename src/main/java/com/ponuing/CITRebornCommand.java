@@ -41,13 +41,13 @@ public class CITRebornCommand {
     public static boolean openConfig = false;
 
     /**
-     * Registers all of CIT Reborn's commands.
+     * Registers all of PereiraCIT's commands.
      */
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             dispatcher.register(
                 ClientCommandManager.literal("citreborn").executes(context -> {
-                    context.getSource().sendFeedback(of("CIT Reborn v" + FabricLoader.getInstance().getModContainer("citreborn").orElseThrow().getMetadata().getVersion() + ":"));
+                    context.getSource().sendFeedback(of("PereiraCIT v" + FabricLoader.getInstance().getModContainer("citreborn").orElseThrow().getMetadata().getVersion() + ":"));
                     context.getSource().sendFeedback(of("  Registered: " + CITRegistry.TYPES.values().stream().distinct().count() + " types and " + CITRegistry.CONDITIONS.values().stream().distinct().count() + " conditions"));
 
                     final boolean active = CITRebornConfig.INSTANCE.enabled && ActiveCITs.isActive();

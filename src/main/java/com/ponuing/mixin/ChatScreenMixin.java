@@ -30,7 +30,7 @@ public class ChatScreenMixin {
             openConfig = false;
             return FabricLoader.getInstance().isModLoaded("cloth-config2") ?
                     CITRebornConfigScreenFactory.create(null) :
-                    new NoticeScreen(() -> MinecraftClient.getInstance().setScreen(null), Text.of("CIT Reborn"), Text.of("CIT Reborn requires Cloth Config to be able to show the config."));
+                    new NoticeScreen(() -> MinecraftClient.getInstance().setScreen(null), Text.of("PereiraCIT"), Text.of("PereiraCIT requires Cloth Config to be able to show the config."));
         }
 
         return original;

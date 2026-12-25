@@ -13,7 +13,7 @@ public class CITRebornDefaultsModMenu implements ModMenuApi {
         if (FabricLoader.getInstance().isModLoaded("cloth-config2"))
             return new ClothConfigOpenImpl().getModConfigScreenFactory();
 
-        return parent -> new NoticeScreen(() -> MinecraftClient.getInstance().setScreen(parent), Text.of("CIT Reborn: Defaults"), Text.of("CIT Reborn requires Cloth Config to be able to show the config."));
+        return parent -> new NoticeScreen(() -> MinecraftClient.getInstance().setScreen(parent), Text.of("PereiraCIT: Defaults"), Text.of("PereiraCIT requires Cloth Config to be able to show the config."));
     }
 
     private static class ClothConfigOpenImpl implements ModMenuApi {

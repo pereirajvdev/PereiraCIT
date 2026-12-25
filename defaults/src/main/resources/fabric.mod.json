@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "id": "citreborn-defaults",
   "version": "${version}",
-  "name": "CIT Reborn: Defaults",
-  "description": "Default types and conditions for CIT Reborn. Based on CIT Resewn",
+  "name": "PereiraCIT: Defaults",
+  "description": "Default types and conditions for PereiraCIT.",
   "authors": [
-    "ponuing"
+    "pereirajvdev"
   ],
   "license": "MIT",
   "icon": "assets/citreborn-defaults/logo.png",
   "contact": {
-    "homepage": "https://modrinth.com/mod/cit-reborn-mod",
-    "sources": "https://github.com/ponuing/CIT-Reborn",
-    "issues": "https://github.com/ponuing/CIT-Reborn/issues"
+    "homepage": "https://github.com/pereirajvdev/PereiraCIT",
+    "sources": "https://github.com/pereirajvdev/PereiraCIT",
+    "issues": "https://github.com/pereirajvdev/PereiraCIT/issues"
   },
 
   "environment": "client",

@@ -19,7 +19,7 @@ loom {
     accessWidenerPath = file("src/main/resources/citreborn.accesswidener")
     runs {
         client {
-            programArgs(["--username", "ponuing"])
+            programArgs(["--username", "pereirajvdev"])
         }
     }
 }
@@ -113,9 +113,9 @@ publishing {
             from components.java
 
             pom {
-                name = "CIT Reborn"
-                description = "OptiFine CIT compatibility layer for Fabric ${project.minecraft_version}."
-                url = "https://github.com/ponuing/CIT-Reborn"
+                name = "PereiraCIT"
+                description = "Modified and improved fork of a CIT (Custom Item Textures) project for Fabric."
+                url = "https://github.com/pereirajvdev/PereiraCIT"
                 licenses {
                     license {
                         name = "MIT"
@@ -124,14 +124,14 @@ publishing {
                 }
                 developers {
                     developer {
-                        name = "ponuing"
-                        url = "https://github.com/ponuing/CIT-Reborn"
+                        name = "pereirajvdev"
+                        url = "https://github.com/pereirajvdev/PereiraCIT"
                     }
                 }
                 scm {
-                    connection = "scm:git:git://github.com/ponuing/CIT-Reborn.git"
-                    developerConnection = "scm:git:git://github.com/ponuing/CIT-Reborn.git"
-                    url = "https://github.com/ponuing/CIT-Reborn"
+                    connection = "scm:git:git://github.com/pereirajvdev/PereiraCIT.git"
+                    developerConnection = "scm:git:git://github.com/pereirajvdev/PereiraCIT.git"
+                    url = "https://github.com/pereirajvdev/PereiraCIT"
                 }
             }
         }
@@ -150,7 +150,7 @@ publishing {
         if (canPublish) {
             maven {
                 name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/ponuing/CIT-Reborn")
+                url = uri("https://maven.pkg.github.com/pereirajvdev/PereiraCIT")
                 credentials {
                     username = System.getenv("GITHUB_ACTOR")
                     password = System.getenv("GITHUB_TOKEN")
@@ -184,7 +184,7 @@ if (canPublish) {
         generateChangelogTask = tasks.register("generateChangelog", GenerateChangelogTask) {
             lastTag.set(lastTagValue)
             newTag.set(newTagValue)
-            githubUrl.set("https://github.com/ponuing/CIT-Reborn")
+            githubUrl.set("https://github.com/pereirajvdev/PereiraCIT")
             prefixFilters.set(project.property("changelog_filter").toString().split(",") as List)
 
             prologue.set([changelogHeader, changelogFileText].findAll { it != null }.join("\n\n"))
