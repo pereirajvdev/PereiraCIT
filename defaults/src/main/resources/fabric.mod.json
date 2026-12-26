@@ -19,32 +19,32 @@
   "accessWidener": "citreborn-defaults.accesswidener",
   "entrypoints": {
     "client": [
-      "com.ponuing.defaults.CITRebornDefaultsCompatAPI::initAll"
+      "com.pereirajvdev.defaults.PereiraCITDefaultsCompatAPI::initAll"
     ],
     "modmenu": [
-      "com.ponuing.defaults.config.CITRebornDefaultsModMenu"
+      "com.pereirajvdev.defaults.config.PereiraCITDefaultsModMenu"
     ],
     "citresewn-defaults:config_screen": [
-      "com.ponuing.defaults.config.CITRebornDefaultsConfigScreenFactory::create"
+      "com.pereirajvdev.defaults.config.PereiraCITDefaultsConfigScreenFactory::create"
     ],
     "citresewn:condition": [
-      "com.ponuing.defaults.cit.conditions.ConditionComponents::CONTAINER",
-      "com.ponuing.defaults.cit.conditions.ConditionDamage::CONTAINER",
-      "com.ponuing.defaults.cit.conditions.ConditionDamageMask::CONTAINER",
-      "com.ponuing.defaults.cit.conditions.ConditionEnchantmentLevels::CONTAINER",
-      "com.ponuing.defaults.cit.conditions.ConditionEnchantments::CONTAINER",
-      "com.ponuing.defaults.cit.conditions.ConditionHand::CONTAINER",
-      "com.ponuing.defaults.cit.conditions.ConditionItems::CONTAINER",
-      "com.ponuing.defaults.cit.conditions.ConditionStackSize::CONTAINER"
+      "com.pereirajvdev.defaults.cit.conditions.ConditionComponents::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionDamage::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionDamageMask::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionEnchantmentLevels::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionEnchantments::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionHand::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionItems::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionStackSize::CONTAINER"
     ],
     "citresewn:type": [
-      "com.ponuing.defaults.cit.types.TypeArmor::CONTAINER",
-      "com.ponuing.defaults.cit.types.TypeElytra::CONTAINER",
-      "com.ponuing.defaults.cit.types.TypeEnchantment::CONTAINER",
-      "com.ponuing.defaults.cit.types.TypeItem::CONTAINER"
+      "com.pereirajvdev.defaults.cit.types.TypeArmor::CONTAINER",
+      "com.pereirajvdev.defaults.cit.types.TypeElytra::CONTAINER",
+      "com.pereirajvdev.defaults.cit.types.TypeEnchantment::CONTAINER",
+      "com.pereirajvdev.defaults.cit.types.TypeItem::CONTAINER"
     ],
     "citresewn:global_property": [
-      "com.ponuing.defaults.cit.types.TypeEnchantment::globalProperty"
+      "com.pereirajvdev.defaults.cit.types.TypeEnchantment::globalProperty"
     ]
   },
   "mixins": [

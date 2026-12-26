@@ -1,8 +1,8 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.ponuing.mixin",
-  "plugin": "com.ponuing.config.CITRebornMixinConfiguration",
+  "package": "com.pereirajvdev.mixin",
+  "plugin": "com.pereirajvdev.config.PereiraCITMixinConfiguration",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AtlasLoaderMixin",

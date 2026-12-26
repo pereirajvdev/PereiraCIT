@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "citreborn",
+  "version": "${version}",
+  "name": "PereiraCIT",
+  "description": "Modified and improved fork of a CIT (Custom Item Textures) project.",
+  "authors": [
+    "pereirajvdev"
+  ],
+  "contact": {
+    "homepage": "https://github.com/pereirajvdev/PereiraCIT",
+    "sources": "https://github.com/pereirajvdev/PereiraCIT",
+    "issues": "https://github.com/pereirajvdev/PereiraCIT/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/citreborn/logo.png",
+  "environment": "client",
+  "accessWidener": "citreborn.accesswidener",
+  "entrypoints": {
+    "client": [
+      "com.pereirajvdev.PereiraCIT"
+    ],
+    "modmenu": [
+      "com.pereirajvdev.config.PereiraCITModMenu"
+    ],
+    "citresewn:condition": [
+      "com.pereirajvdev.cit.builtin.conditions.core.FallbackCondition::CONTAINER",
+      "com.pereirajvdev.cit.builtin.conditions.core.WeightCondition::CONTAINER"
+    ],
+    "citresewn:global_property": [
+      "com.pereirajvdev.cit.builtin.conditions.core.FallbackCondition::globalProperty"
+    ]
+  },
+  "mixins": [
+    "citreborn.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

@@ -1,5 +1,6 @@
 plugins {
     id 'fabric-loom' version '1.15-SNAPSHOT'
+    id 'java'
 }
 
 version = project.mod_version
@@ -34,6 +35,8 @@ dependencies {
 
     modRuntimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
     modRuntimeOnly "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
 
 loom {
@@ -79,4 +82,8 @@ jar {
     from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.archives_base_name}-defaults" }
     }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }

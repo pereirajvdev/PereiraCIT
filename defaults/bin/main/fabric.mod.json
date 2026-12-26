@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "citreborn-defaults",
+  "version": "${version}",
+  "name": "PereiraCIT: Defaults",
+  "description": "Default types and conditions for PereiraCIT.",
+  "authors": [
+    "pereirajvdev"
+  ],
+  "license": "MIT",
+  "icon": "assets/citreborn-defaults/logo.png",
+  "contact": {
+    "homepage": "https://github.com/pereirajvdev/PereiraCIT",
+    "sources": "https://github.com/pereirajvdev/PereiraCIT",
+    "issues": "https://github.com/pereirajvdev/PereiraCIT/issues"
+  },
+
+  "environment": "client",
+  "accessWidener": "citreborn-defaults.accesswidener",
+  "entrypoints": {
+    "client": [
+      "com.pereirajvdev.defaults.PereiraCITDefaultsCompatAPI::initAll"
+    ],
+    "modmenu": [
+      "com.pereirajvdev.defaults.config.PereiraCITDefaultsModMenu"
+    ],
+    "citresewn-defaults:config_screen": [
+      "com.pereirajvdev.defaults.config.PereiraCITDefaultsConfigScreenFactory::create"
+    ],
+    "citresewn:condition": [
+      "com.pereirajvdev.defaults.cit.conditions.ConditionComponents::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionDamage::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionDamageMask::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionEnchantmentLevels::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionEnchantments::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionHand::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionItems::CONTAINER",
+      "com.pereirajvdev.defaults.cit.conditions.ConditionStackSize::CONTAINER"
+    ],
+    "citresewn:type": [
+      "com.pereirajvdev.defaults.cit.types.TypeArmor::CONTAINER",
+      "com.pereirajvdev.defaults.cit.types.TypeElytra::CONTAINER",
+      "com.pereirajvdev.defaults.cit.types.TypeEnchantment::CONTAINER",
+      "com.pereirajvdev.defaults.cit.types.TypeItem::CONTAINER"
+    ],
+    "citresewn:global_property": [
+      "com.pereirajvdev.defaults.cit.types.TypeEnchantment::globalProperty"
+    ]
+  },
+  "mixins": [
+    "citreborn-defaults.mixins.json"
+  ],
+  "custom": {
+    "modmenu": {
+      "parent": {
+        "id": "citreborn"
+      }
+    }
+  },
+  "depends": {
+    "citreborn": "${version}"
+  },
+  "conflicts": {
+    "eatinganimationid": "<1.9"
+  }
+}

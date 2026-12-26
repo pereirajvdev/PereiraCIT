@@ -1,5 +1,5 @@
-import com.ponuing.GenerateChangelogTask
-import com.ponuing.UpdateDependenciesTask
+import com.pereirajvdev.GenerateChangelogTask
+import com.pereirajvdev.UpdateDependenciesTask
 
 plugins {
     id 'fabric-loom' version '1.15-SNAPSHOT'
@@ -20,6 +20,19 @@ loom {
     runs {
         client {
             programArgs(["--username", "pereirajvdev"])
+        }
+    }
+}
+
+// The development launcher runs the root project from source, so it does not
+// discover the defaults jar embedded in the distributable jar. Load the same
+// built defaults mod from run/mods for runClient validation.
+tasks.named("runClient") {
+    dependsOn(":defaults:remapJar")
+    doFirst {
+        copy {
+            from project(":defaults").tasks.named("remapJar").get().archiveFile
+            into file("$rootDir/run/mods")
         }
     }
 }

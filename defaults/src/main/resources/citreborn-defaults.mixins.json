@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.ponuing.defaults.mixin",
+  "package": "com.pereirajvdev.defaults.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "common.ModelLoaderMixin",

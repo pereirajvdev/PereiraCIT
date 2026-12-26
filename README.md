@@ -1,6 +1,6 @@
 # PereiraCIT
 
-PereiraCIT is a modified and improved fork of [CIT Reborn](https://github.com/ponuing/CIT-Reborn), a client-side Fabric mod that adds support for OptiFine's Custom Item Textures (CIT) format.
+PereiraCIT is a modified and improved fork of [CIT Reborn](https://github.com/pereirajvdev/CIT-Reborn), a client-side Fabric mod that adds support for OptiFine's Custom Item Textures (CIT) format.
 
 This fork is maintained by [pereirajvdev](https://github.com/pereirajvdev). The original project and its developers retain credit for their historical work; PereiraCIT identifies the subsequent fork and modifications. It also builds on work from [CIT Resewn](https://github.com/SHsuperCM/CITResewn).
 
