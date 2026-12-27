@@ -6,6 +6,8 @@
   "mixins": [
     "common.ModelLoaderMixin",
     "types.armor.ArmorFeatureRendererMixin",
+    "types.armor.EquipmentRendererMixin",
+    "types.armor.EquipmentRendererLayerTextureKeyAccessor",
     "types.armor.EquipmentModelLayerMixin",
     "types.armor.ItemStackMixin",
     "types.elytra.ElytraFeatureRendererMixin",
