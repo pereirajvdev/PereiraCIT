@@ -877,10 +877,6 @@ public class TypeItem extends CITType {
         }
 
         public CIT<TypeItem> getRealTimeCIT(CITContext context) {
-            Set<CIT<TypeItem>> presetForItem = loadedPresetTyped.get(context.stack.getItem());
-            if (presetForItem != null)
-                for (CIT<TypeItem> cit : presetForItem)
-                    if (cit.test(context)) return cit;
             Set<CIT<TypeItem>> loadedForItemType = loadedTyped.get(context.stack.getItem());
             CIT<TypeItem> selected = null;
             if (loadedForItemType != null)
@@ -892,7 +888,15 @@ public class TypeItem extends CITType {
                             CITConflictDiagnostics.reportTie(selected, cit);
                     }
 
-            return selected;
+            if (selected != null)
+                return selected;
+
+            Set<CIT<TypeItem>> presetForItem = loadedPresetTyped.get(context.stack.getItem());
+            if (presetForItem != null)
+                for (CIT<TypeItem> cit : presetForItem)
+                    if (cit.test(context)) return cit;
+
+            return null;
         }
     }
 
