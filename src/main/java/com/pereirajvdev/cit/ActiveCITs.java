@@ -9,6 +9,7 @@ import com.pereirajvdev.cit.builtin.conditions.core.*;
 import com.pereirajvdev.config.PereiraCITConfig;
 import com.pereirajvdev.pack.GlobalProperties;
 import com.pereirajvdev.pack.PackParser;
+import com.pereirajvdev.pack.PresetManager;
 import com.pereirajvdev.mixin.ModelLoaderMixin;
 
 import java.util.*;
@@ -89,6 +90,8 @@ public class ActiveCITs { private ActiveCITs() {}
 
         profiler.swap("citresewn:load_cits");
         List<CIT<?>> cits = PackParser.parseCITs(resourceManager);
+        PresetManager.load(resourceManager);
+        cits.addAll(PresetManager.activeCits());
 
         FallbackCondition.apply(cits);
 

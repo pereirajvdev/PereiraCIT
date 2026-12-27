@@ -852,6 +852,7 @@ public class TypeItem extends CITType {
 
         public Set<CIT<TypeItem>> loaded = new HashSet<>();
         public Map<Item, Set<CIT<TypeItem>>> loadedTyped = new IdentityHashMap<>();
+        public Map<Item, Set<CIT<TypeItem>>> loadedPresetTyped = new IdentityHashMap<>();
 
         @Override
         public void load(List<CIT<TypeItem>> parsedCITs) {
@@ -861,13 +862,14 @@ public class TypeItem extends CITType {
                     if (condition instanceof ConditionItems items)
                         for (Item item : items.items)
                             if (item != null)
-                                loadedTyped.computeIfAbsent(item, i -> new LinkedHashSet<>()).add(cit);
+                                (cit.preset ? loadedPresetTyped : loadedTyped).computeIfAbsent(item, i -> new LinkedHashSet<>()).add(cit);
         }
 
         @Override
         public void dispose() {
             loaded.clear();
             loadedTyped.clear();
+            loadedPresetTyped.clear();
         }
 
         public CIT<TypeItem> getCIT(CITContext context, int seed) {
@@ -875,6 +877,10 @@ public class TypeItem extends CITType {
         }
 
         public CIT<TypeItem> getRealTimeCIT(CITContext context) {
+            Set<CIT<TypeItem>> presetForItem = loadedPresetTyped.get(context.stack.getItem());
+            if (presetForItem != null)
+                for (CIT<TypeItem> cit : presetForItem)
+                    if (cit.test(context)) return cit;
             Set<CIT<TypeItem>> loadedForItemType = loadedTyped.get(context.stack.getItem());
             CIT<TypeItem> selected = null;
             if (loadedForItemType != null)

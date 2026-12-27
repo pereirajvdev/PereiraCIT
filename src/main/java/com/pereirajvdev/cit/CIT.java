@@ -37,13 +37,21 @@ public class CIT<T extends CITType> {
      */
     public final Identifier fallback;
 
+    /** Whether this CIT was loaded through a preset and has preset matching semantics. */
+    public final boolean preset;
+
     public CIT(Identifier propertiesIdentifier, String packName, T type, CITCondition[] conditions, int weight, Identifier fallback) {
+        this(propertiesIdentifier, packName, type, conditions, weight, fallback, false);
+    }
+
+    public CIT(Identifier propertiesIdentifier, String packName, T type, CITCondition[] conditions, int weight, Identifier fallback, boolean preset) {
         this.propertiesIdentifier = propertiesIdentifier;
         this.packName = packName;
         this.type = type;
         this.conditions = conditions;
         this.weight = weight;
         this.fallback = fallback;
+        this.preset = preset;
     }
 
     /**

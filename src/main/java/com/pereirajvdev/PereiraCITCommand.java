@@ -3,6 +3,7 @@ package com.pereirajvdev;
 import com.mojang.brigadier.LiteralMessage;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -11,11 +12,13 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
 import com.pereirajvdev.cit.*;
 import com.pereirajvdev.config.PereiraCITConfig;
 import com.pereirajvdev.pack.format.PropertyKey;
 import com.pereirajvdev.pack.format.PropertyValue;
+import com.pereirajvdev.pack.PresetManager;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -45,6 +48,38 @@ public class PereiraCITCommand {
      */
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            dispatcher.register(literal("pereiracit")
+                    .then(literal("preset")
+                            .then(argument("selection", StringArgumentType.greedyString())
+                                    .suggests((context, builder) -> {
+                                        builder.suggest("list");
+                                        builder.suggest("off");
+                                        for (String preset : PresetManager.names()) builder.suggest(preset);
+                                        return builder.buildFuture();
+                                    })
+                                    .executes(context -> {
+                                        String name = StringArgumentType.getString(context, "selection").trim();
+                                        if (name.equalsIgnoreCase("list")) {
+                                            Set<String> presets = PresetManager.names();
+                                            context.getSource().sendFeedback(of(presets.isEmpty() ? "No presets available" : "Available presets: " + String.join(", ", presets)));
+                                            return 1;
+                                        }
+                                        if (name.equalsIgnoreCase("off")) {
+                                            PresetManager.deactivate();
+                                            MinecraftClient.getInstance().reloadResources();
+                                            context.getSource().sendFeedback(of("Preset deactivated; normal CIT behavior restored"));
+                                            return 1;
+                                        }
+                                        if (!PresetManager.requestActivation(name)) {
+                                            context.getSource().sendError(of("Preset not found: " + name));
+                                            return 0;
+                                        }
+                                        String canonical = PresetManager.activeName();
+                                        MinecraftClient.getInstance().reloadResources();
+                                        context.getSource().sendFeedback(of("Preset activated: " + canonical));
+                                        return 1;
+                                    })))
+            );
             dispatcher.register(
                 ClientCommandManager.literal("citreborn").executes(context -> {
                     context.getSource().sendFeedback(of("PereiraCIT v" + FabricLoader.getInstance().getModContainer("citreborn").orElseThrow().getMetadata().getVersion() + ":"));

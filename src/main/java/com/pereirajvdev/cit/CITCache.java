@@ -7,6 +7,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.LongSupplier;
 
 /**
  * Runtime cache for a CIT type to be stored in type implementation specific locations. (usually ducked onto {@link ItemStack}s)
@@ -37,9 +38,17 @@ public abstract class CITCache<T extends CITType> {
          * Real time Context -> CIT supplier for this cache for invalidated holders.
          */
         protected final Function<CITContext, CIT<T>> realtime;
+        private final LongSupplier revision;
+        private long cachedRevision;
 
         public Single(Function<CITContext, CIT<T>> realtime) {
+            this(realtime, () -> 0L);
+        }
+
+        public Single(Function<CITContext, CIT<T>> realtime, LongSupplier revision) {
             this.realtime = realtime;
+            this.revision = revision;
+            this.cachedRevision = revision.getAsLong();
         }
 
         /**
@@ -50,6 +59,11 @@ public abstract class CITCache<T extends CITType> {
          * @return reference to the CIT or reference to null if no CIT applied
          */
         public WeakReference<CIT<T>> get(CITContext context) {
+            long currentRevision = revision.getAsLong();
+            if (currentRevision != cachedRevision) {
+                cit = null;
+                cachedRevision = currentRevision;
+            }
             if (this.cit == null)
                 this.lastCachedStamp = System.currentTimeMillis() + PereiraCITConfig.INSTANCE.cache_ms + (offset += 4);
 
